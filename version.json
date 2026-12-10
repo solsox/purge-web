@@ -1,0 +1,10 @@
+{
+  "version": "3.1.1",
+  "bytes": 5883442,
+  "sha256": "f37ffe775592261f486d01f9cfecedb5d95d56532818a464572bcb2601d0c598",
+  "fecha": "09 de diciembre de 2026",
+  "dmg": "descargas/Purge-3.1.1.dmg",
+  "zip": "descargas/Purge-3.1.1.zip",
+  "minimo": "macOS 12",
+  "arquitecturas": ["arm64", "x86_64"]
+}

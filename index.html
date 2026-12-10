@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Purge · mira qué llena tu disco</title>
+    <meta name="description" content="Analizador y limpiador de espacio para macOS. Mide carpeta por carpeta, te dice en una línea qué pasa si borras y libera sin sorpresas. Gratis, sin cuenta y sin telemetría." />
+    <meta name="theme-color" content="#0a0b0c" />
+    <link rel="icon" href="./favicon.png?v=3.1.1" type="image/png" />
+    <meta property="og:title" content="Purge · mira qué llena tu disco" />
+    <meta property="og:description" content="Analizador y limpiador de espacio para macOS. El análisis ocurre en tu Mac. Sin cuenta ni telemetría; solo comprueba actualizaciones." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./img/app-home.svg" />
+    <style>html{background:#0a0b0c}html:not(.com-estilo) body{visibility:hidden;animation:0s 6s forwards mostra}@keyframes mostra{to{visibility:visible}}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}</style>
+    <noscript><style>body{animation:none;visibility:visible!important}</style></noscript>
+    <link rel="preload" as="image" href="./img/app-home.svg" fetchpriority="high" />
+    <script>
+      document.documentElement.classList.add('js');
+      if (matchMedia('(hover: none)').matches) document.documentElement.classList.add('toque');
+    </script>
+    <script type="module" crossorigin src="./assets/index-Cp4W_FeE.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DGLVQEVc.css">
+  </head>
+  <body>
+    <!-- Un solo sprite: los glifos se usan con <use href="#i-…">. Mismo trazo que
+     la interfaz de la app, para que la página y el producto se vean hermanos. -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="i-abajo" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.6v12M7.3 11.2 12 15.9l4.7-4.7M4.6 20.4h14.8"/>
+    </symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.5 12h14M13 6.5 18.5 12 13 17.5"/>
+    </symbol>
+    <symbol id="i-limpiar" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6.5 7l1 12a1.5 1.5 0 0 0 1.5 1.4h6a1.5 1.5 0 0 0 1.5-1.4l1-12"/>
+      <path d="M10 11v5.5M14 11v5.5"/>
+    </symbol>
+    <symbol id="i-explorar" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="13.5" r="6"/><circle cx="17.5" cy="7" r="3.5"/><circle cx="18" cy="17.5" r="2.5"/>
+    </symbol>
+    <symbol id="i-apps" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/>
+      <rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>
+    </symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.2 20 6v6.2c0 4.6-3.3 7.6-8 8.6-4.7-1-8-4-8-8.6V6z"/>
+      <path d="m8.8 12.2 2.3 2.3 4.1-4.6"/>
+    </symbol>
+    <symbol id="i-nube-no" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7.3 18.5h10a4 4 0 0 0 .6-8 5.6 5.6 0 0 0-10.2-1.8A3.9 3.9 0 0 0 7.3 18.5z"/>
+      <path d="M3.6 3.6 20.4 20.4"/>
+    </symbol>
+    <symbol id="i-rayo" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13.2 2.6 4.4 13.4h6.3l-.9 8 8.8-10.8h-6.3z"/>
+    </symbol>
+    <symbol id="i-candado" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4.4" y="10.2" width="15.2" height="10.4" rx="2.6"/>
+      <path d="M7.8 10.2V7.4a4.2 4.2 0 0 1 8.4 0v2.8"/>
+    </symbol>
+    <symbol id="i-deshacer" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/>
+    </symbol>
+    <!-- los frentes que Purge mide: uno por tarjeta de «Qué hace» -->
+    <symbol id="i-cache" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="12" cy="6.2" rx="7.6" ry="2.9"/>
+      <path d="M4.4 6.2v11.6c0 1.6 3.4 2.9 7.6 2.9s7.6-1.3 7.6-2.9V6.2"/>
+      <path d="M4.4 12c0 1.6 3.4 2.9 7.6 2.9s7.6-1.3 7.6-2.9"/>
+    </symbol>
+    <symbol id="i-ia" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.4 13.7 8.9 19.2 10.6 13.7 12.3 12 17.8 10.3 12.3 4.8 10.6 10.3 8.9z"/>
+      <path d="M18.4 15.6l.6 1.8 1.8.6-1.8.6-.6 1.8-.6-1.8-1.8-.6 1.8-.6z"/>
+    </symbol>
+    <symbol id="i-codigo" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8.4 7.6 3.8 12l4.6 4.4M15.6 7.6 20.2 12l-4.6 4.4M13.6 4.4l-3.2 15.2"/>
+    </symbol>
+    <symbol id="i-cubo" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.2 20.2 7.6v8.8L12 20.8 3.8 16.4V7.6z"/>
+      <path d="m3.8 7.6 8.2 4.5 8.2-4.5M12 12.1v8.7"/>
+    </symbol>
+    <symbol id="i-pesado" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.2 3.3H7.6a2 2 0 0 0-2 2v13.4a2 2 0 0 0 2 2h8.8a2 2 0 0 0 2-2V7.7z"/>
+      <path d="M14.2 3.3v4.4h4.2"/><path d="M9.4 15.4h5.2M12 12.8v5.2"/>
+    </symbol>
+    <symbol id="i-regla" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.6" y="8.4" width="18.8" height="7.2" rx="1.8"/>
+      <path d="M6.6 8.4v2.8M10.2 8.4v4.2M13.8 8.4v2.8M17.4 8.4v4.2"/>
+    </symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="8.4"/><path d="M12 7.2V12l3.2 2"/>
+    </symbol>
+    <symbol id="i-papelera" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.2 7h15.6M9.2 7V5.2a1.2 1.2 0 0 1 1.2-1.2h3.2a1.2 1.2 0 0 1 1.2 1.2V7"/>
+      <path d="m6.5 7 .9 12.1a1.6 1.6 0 0 0 1.6 1.5h6a1.6 1.6 0 0 0 1.6-1.5L17.5 7"/>
+    </symbol>
+  </defs>
+</svg>
+
+    <header class="nav" data-nav>
+  <div class="nav__dentro contenido">
+    <a class="nav__logo marca" href="#inicio" aria-label="Volver al inicio de Purge">
+      <span class="marca__logo" data-marca="still"><img src="./logo.png?v=3.1.1" width="46" height="46" alt=""></span>
+      <span class="marca__nombre">Purge</span>
+    </a>
+    <nav class="nav__enlaces" aria-label="Secciones">
+      <a class="nav__link" href="#quehace">Qué hace</a>
+      <a class="nav__link" href="#cambio">Qué cambió</a>
+      <a class="nav__link" href="#vistas">Cómo se usa</a>
+      <a class="nav__link" href="#seguridad">Seguridad</a>
+      <a class="nav__link" href="#descarga">Descargar</a>
+    </nav>
+    <a class="boton boton--claro nav__cta" href="#descarga">
+      <svg aria-hidden="true"><use href="#i-abajo"/></svg><span>Descargar</span>
+    </a>
+  </div>
+</header>
+
+    <main>
+      <section class="hero" id="inicio">
+  <div class="hero__mundo">
+  <!-- Escena profunda con luz atmosférica y movimiento ligado al scroll. -->
+  <div class="hero__cielo" data-capa="0.5" aria-hidden="true">
+    <i class="hero__orbe hero__orbe--1"></i>
+    <i class="hero__orbe hero__orbe--2"></i>
+    <i class="hero__orbe hero__orbe--3"></i>
+  </div>
+
+  <div class="hero__escena">
+    <div class="hero__texto" data-capa="1.22">
+      <div class="hero__marca" data-entra style="--atraso:.24s">
+        <!-- El logo de la app, sin el fondo del icono y en movimiento (ui/js/mark.js). -->
+        <div class="hero__logo" data-marca role="img" aria-label="Logo de Purge"><img src="./logo.png?v=3.1.1" width="220" height="220" alt=""></div>
+        <span><b>Purge</b><small>Gestión de almacenamiento para macOS</small></span>
+      </div>
+      <a class="chip" href="#quehace" data-entra style="--atraso:.5s">
+        <span class="chip__marca"><svg aria-hidden="true"><use href="#i-escudo"/></svg></span>
+        Gratis y entero en tu Mac
+        <svg class="chip__flecha" aria-hidden="true" width="14" height="14"><use href="#i-flecha"/></svg>
+      </a>
+      <h1 class="titulo" data-titulo style="--atraso:.1s">
+        <span class="linea"><span>Mira qué llena</span></span>
+        <span class="linea"><span>tu disco. Y recupéralo.</span></span>
+      </h1>
+      <p class="bajada hero__bajada" data-entra style="--atraso:.62s">
+        <b>Un analizador y limpiador de espacio para Mac.</b> Encuentra cachés, modelos de IA,
+        dependencias de proyectos, máquinas virtuales y archivos grandes; te dice cuánto pesa
+        cada cosa y qué pasa si la borras. Gratis, sin cuenta ni telemetría.
+      </p>
+      <div class="hero__acciones" data-entra style="--atraso:.72s">
+        <a class="boton boton--claro" href="#descarga">
+          <svg aria-hidden="true"><use href="#i-abajo"/></svg><span>Descargar para Mac</span>
+        </a>
+        <p class="hero__nota">
+          <b class="num" data-peso>1,4 MB</b> · universal, Apple Silicon e Intel<br>
+          <span>macOS 12 Monterey o posterior</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="hero__ventana" data-capa="1.22" data-ventana>
+      <div class="ventana">
+        <div class="ventana__barra" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="./img/app-home.svg" width="2200" height="1375" alt="Recreación de la vista de Inicio de Purge, con navegación por iconos y una decisión principal." fetchpriority="high" />
+      </div>
+    </div>
+  </div>
+
+    <!-- Cierre atmosférico del hero. -->
+    <div class="hero__niebla" data-capa="0.86" aria-hidden="true"></div>
+    <div class="hero__fondido" aria-hidden="true"></div>
+  </div>
+
+  <div class="hero__prueba contenido" data-entra>
+    <p class="hero__prueba-t">Tú tienes el control en cada paso</p>
+    <ul class="hero__cifras">
+      <li><b>Analiza</b><span>encuentra qué ocupa espacio</span></li>
+      <li><b>Entiende</b><span>te explica cada resultado</span></li>
+      <li><b>Decide</b><span>tú eliges qué retirar</span></li>
+      <li><b>En tu Mac</b><span>tus archivos se quedan contigo</span></li>
+    </ul>
+    <p class="hero__prueba-t">Recreación ilustrativa de Purge · sin datos de un Mac real</p>
+  </div>
+</section>
+
+      <section class="seccion quehace" id="quehace">
+  <div class="contenido">
+    <div class="cabecera">
+      <h2 class="titulo" data-titulo>
+        <span class="linea"><span>Siete frentes.</span></span>
+        <span class="linea"><span><em>Esto es lo que busca.</em></span></span>
+      </h2>
+      <p class="bajada" data-entra style="--atraso:.1s">
+        Purge no es un botón que promete. Es una lista de lo que ocupa tu disco,
+        con el peso real de cada cosa y qué pasa si la borras.
+      </p>
+    </div>
+
+    <ul class="frentes">
+      <li class="frente carta" data-entra>
+        <span class="frente__ic"><svg aria-hidden="true"><use href="#i-cache"/></svg></span>
+        <h3>Cachés de aplicaciones</h3>
+        <p>Lo que cada app deja atrás y vuelve a crear sola. Navegadores, editores,
+          clientes de correo. Se borra sin perder nada.</p>
+        <span class="frente__n">Caché regenerable</span>
+      </li>
+      <li class="frente carta" data-entra style="--atraso:.05s">
+        <span class="frente__ic"><svg aria-hidden="true"><use href="#i-ia"/></svg></span>
+        <h3>Modelos de IA</h3>
+        <p>Los pesos que bajaste con Ollama y compañía, y que ocupan como una
+          película por modelo. Los de Ollama se borran con <code>ollama rm</code>,
+          no a lo bruto, para no romper el índice.</p>
+        <span class="frente__n">Gestión cuidadosa</span>
+      </li>
+      <li class="frente carta" data-entra style="--atraso:.1s">
+        <span class="frente__ic"><svg aria-hidden="true"><use href="#i-codigo"/></svg></span>
+        <h3>Dependencias de proyectos</h3>
+        <p>Los <code>node_modules</code> de cada repo que tocaste una vez, más las
+          cachés de Gradle, pnpm, Cargo y Maven. Vuelven con un <code>install</code>.</p>
+        <span class="frente__n">Por proyecto</span>
+      </li>
+      <li class="frente carta" data-entra style="--atraso:.15s">
+        <span class="frente__ic"><svg aria-hidden="true"><use href="#i-cubo"/></svg></span>
+        <h3>Máquinas virtuales y Docker</h3>
+        <p>UTM, Parallels, VirtualBox, imágenes y contenedores, emuladores de
+          Android. Suele ser lo más pesado del disco, y lo que nadie mira.</p>
+        <span class="frente__n">Revisión manual</span>
+      </li>
+      <li class="frente carta" data-entra style="--atraso:.2s">
+        <span class="frente__ic"><svg aria-hidden="true"><use href="#i-pesado"/></svg></span>
+        <h3>Archivos grandes</h3>
+        <p>Todo lo que pasa de 300 MB, esté donde esté, con la fecha en que lo
+          tocaste por última vez.</p>
+        <span class="frente__n">Ordena por tamaño</span>
+      </li>
+      <li class="frente carta" data-entra style="--atraso:.25s">
+        <span class="frente__ic"><svg aria-hidden="true"><use href="#i-papelera"/></svg></span>
+        <h3>Basura y logs</h3>
+        <p>Respaldos viejos de iPhone y iPad, registros del sistema, restos de
+          instaladores. Lo que se acumula sin que te enteres.</p>
+        <span class="frente__n">A la Papelera</span>
+      </li>
+      <li class="frente carta" data-entra style="--atraso:.3s">
+        <span class="frente__ic"><svg aria-hidden="true"><use href="#i-apps"/></svg></span>
+        <h3>Restos de apps desinstaladas</h3>
+        <p>Arrastrar una app a la papelera no se lleva sus datos. Purge busca lo que
+          dejó en <code>~/Library</code> por su identificador de paquete y te lo enseña
+          antes de tocar nada, con el peso de cada cosa.</p>
+        <span class="frente__n">Revisa antes de retirar</span>
+      </li>
+    </ul>
+
+    <p class="frentes__pie" data-entra>
+      Cada Mac es distinto. Purge analiza el tuyo antes de recomendarte qué hacer.
+    </p>
+  </div>
+</section>
+
+      <section class="seccion cambio-web" id="cambio">
+  <div class="contenido">
+    <div class="cabecera">
+      <span class="chip chip--quieto" data-entra>
+        <span class="chip__marca"><svg aria-hidden="true"><use href="#i-reloj"/></svg></span>
+        Lo que solo hace Purge
+      </span>
+      <h2 class="titulo" data-titulo>
+        <span class="linea"><span>Todos te dicen qué ocupa.</span></span>
+        <span class="linea"><span><em>Purge te dice qué cambió.</em></span></span>
+      </h2>
+      <p class="bajada" data-entra style="--atraso:.1s">
+        Un limpiador te enseña una foto de tu disco hoy. Purge guarda esa foto cada vez,
+        con su fecha, y la compara. Así deja de ser «borra esto» y pasa a ser
+        «esto es lo que te está llenando el disco, y a este ritmo».
+      </p>
+    </div>
+
+    <div class="cambio-web__cuerpo">
+      <!-- Esta tarjeta es una recreación con cifras de ejemplo, no una captura:
+           el historial de verdad empieza el día que instalas Purge. -->
+      <figure class="demo" data-entra>
+        <div class="demo__carta">
+          <header class="demo__t"><h3>Qué cambió</h3><span>historial ilustrativo</span></header>
+          <div class="demo__fila">
+            <div class="demo__cifra"><b>Creció</b><span>el uso del disco</span></div>
+            <svg class="demo__chispa" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="0,26 0,4 14,6 28,9 42,11 50,7 64,13 78,17 90,20 100,22 100,26"
+                       fill="currentColor" opacity=".12"/>
+              <polyline points="0,4 14,6 28,9 42,11 50,7 64,13 78,17 90,20 100,22"
+                        fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            </svg>
+          </div>
+          <ul class="demo__movs">
+            <li><i>▲</i><span>Proyectos</span><b>Creció</b></li>
+            <li><i>▲</i><span>Aplicaciones</span><b>Sin cambios</b></li>
+            <li><i class="baja">▼</i><span class="baja-n">Archivos temporales</span><b class="baja">Bajó</b></li>
+          </ul>
+        </div>
+        <figcaption>Vista ilustrativa · el historial se crea en tu Mac al usar Purge.</figcaption>
+      </figure>
+
+      <ul class="porques">
+        <li data-entra>
+          <h4>Deja de limpiar a ciegas</h4>
+          <p>Al comparar categorías con el tiempo, sabes dónde mirar antes de limpiar.
+            Sin ese contexto, cada revisión empieza de cero.</p>
+        </li>
+        <li data-entra style="--atraso:.06s">
+          <h4>Ves qué vuelve a crecer</h4>
+          <p>Hay cosas que borras y vuelven solas en dos días, y otras que no vuelven nunca.
+            Con fechas se distingue; sin fechas, no.</p>
+        </li>
+        <li data-entra style="--atraso:.12s">
+          <h4>No se puede copiar en una tarde</h4>
+          <p>Para comparar hace falta haber medido antes. El día que alguien copie esta
+            pantalla seguirá sin tener tu último mes.</p>
+        </li>
+        <li data-entra style="--atraso:.18s">
+          <h4>Y sigue sin salir de tu Mac</h4>
+          <p>El historial es un archivo en <code>~/Library/Caches/Purge</code>: solo totales
+            por categoría, nunca rutas ni nombres de archivos. Lo borras y ya está.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+      <section class="seccion vistas" id="vistas">
+  <div class="contenido">
+    <div class="cabecera">
+      <span class="chip chip--quieto" data-entra>
+        <span class="chip__marca"><svg aria-hidden="true"><use href="#i-explorar"/></svg></span>
+        Cómo se usa
+      </span>
+      <h2 class="titulo" data-titulo>
+        <span class="linea"><span>Primero entender.</span></span>
+        <span class="linea"><span><em>Después</em> borrar.</span></span>
+      </h2>
+      <p class="bajada" data-entra style="--atraso:.1s">
+        Casi todos los limpiadores te muestran un botón gigante y una barra que sube.
+        Purge te muestra el disco.
+      </p>
+    </div>
+
+    <ol class="pasos">
+      <li class="paso carta" data-entra>
+        <div class="paso__lienzo">
+          <img src="./img/app-clean.svg" width="2200" height="1375" loading="lazy" decoding="async"
+               alt="Recreación ilustrativa de la vista Limpiar actual de Purge, con opciones agrupadas por nivel de cuidado." />
+        </div>
+        <div class="paso__pie">
+          <span class="paso__n num">1</span>
+          <h3>Limpiar</h3>
+          <p>Cachés, modelos de IA, dependencias de tus proyectos y archivos grandes.
+            Todo agrupado por riesgo y con una línea que dice qué pasa si se va.
+            «Seleccionar seguros» marca de golpe solo lo que se regenera solo.</p>
+          <ul class="riesgos">
+            <li><i style="background:var(--seguro)"></i>Seguro · caché pura, la app la rehace</li>
+            <li><i style="background:var(--cuidado)"></i>Se redescarga · cuesta tiempo, no datos</li>
+            <li><i style="background:var(--revisar)"></i>Revisar · contenido tuyo, nunca preseleccionado</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="paso carta" data-entra style="--atraso:.08s">
+        <div class="paso__lienzo">
+          <img src="./img/app-map.svg" width="2200" height="1375" loading="lazy" decoding="async"
+               alt="Recreación ilustrativa del mapa de disco actual de Purge, con carpetas representadas por burbujas." />
+        </div>
+        <div class="paso__pie">
+          <span class="paso__n num">2</span>
+          <h3>Mapa del disco</h3>
+          <p>Cada burbuja es una carpeta y su tamaño es el peso real en disco.
+            Son cuerpos blandos: se aplastan entre sí, se hunden bajo el cursor y
+            se pueden arrastrar. Doble clic entra; las migas te devuelven.</p>
+          <p class="paso__nota">Vista ilustrativa · solo exploras; nada se borra desde aquí.</p>
+        </div>
+      </li>
+
+      <li class="paso carta" data-entra style="--atraso:.16s">
+        <div class="paso__lienzo">
+          <img src="./img/app-apps.svg" width="2200" height="1375" loading="lazy" decoding="async"
+               alt="Recreación ilustrativa de la vista actual de aplicaciones de Purge." />
+        </div>
+        <div class="paso__pie">
+          <span class="paso__n num">3</span>
+          <h3>Apps, y lo que dejan atrás</h3>
+          <p>Tus aplicaciones por tamaño, con su icono real y la fecha del último uso
+            de verdad. Y al quitar una, Purge busca sus restos en <code>~/Library</code>
+            —preferencias, cachés, contenedores— y te los enseña antes de tocar nada.</p>
+          <p class="paso__nota">Vista ilustrativa con contenido genérico · los datos reales se analizan en tu Mac.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+      <section class="seccion seguridad" id="seguridad">
+  <div class="contenido">
+    <div class="cabecera">
+      <span class="chip chip--quieto" data-entra>
+        <span class="chip__marca"><svg aria-hidden="true"><use href="#i-escudo"/></svg></span>
+        Seguridad
+      </span>
+      <h2 class="titulo" data-titulo>
+        <span class="linea"><span>Un limpiador tiene</span></span>
+        <span class="linea"><span>que dar miedo cero.</span></span>
+      </h2>
+    </div>
+
+    <div class="muro" data-entra>
+      <article class="muro__grande carta">
+        <h3>El borrado pasa por cuatro barreras, en este orden</h3>
+        <ol class="barreras">
+          <li><span class="barreras__n num">1</span>
+            <p>Solo se puede borrar una ruta que <b>ese mismo proceso devolvió en el último análisis</b>.
+              Una petición inventada no pasa.</p></li>
+          <li><span class="barreras__n num">2</span>
+            <p>La ruta tiene que vivir bajo una de las <b>raíces permitidas</b>.</p></li>
+          <li><span class="barreras__n num">3</span>
+            <p>Hay una <b>lista negra absoluta</b>: <code>/</code>, <code>/System</code>, tu carpeta de usuario,
+              <code>~/Library</code>, <code>~/Documents</code>, <code>~/Desktop</code>, <code>~/.ssh</code>…
+              nunca se borran, aunque alguien lo pida.</p></li>
+          <li><span class="barreras__n num">4</span>
+            <p>No se siguen <b>enlaces simbólicos</b>, y nada a menos de tres niveles de la raíz.</p></li>
+        </ol>
+      </article>
+
+      <article class="muro__chica carta">
+        <span class="muro__ic"><svg aria-hidden="true"><use href="#i-nube-no"/></svg></span>
+        <h4>Actualizaciones discretas</h4>
+        <p>El análisis y la limpieza ocurren en tu Mac. No hay cuenta ni telemetría; el único acceso de red
+          consulta el feed oficial para buscar actualizaciones. Tus datos del Mac nunca se envían.</p>
+      </article>
+
+      <article class="muro__chica carta">
+        <span class="muro__ic"><svg aria-hidden="true"><use href="#i-deshacer"/></svg></span>
+        <h4>Lo tuyo solo va a la papelera</h4>
+        <p>En Explorar y en Apps vive contenido tuyo, así que ahí Purge solo mueve a la papelera.
+          Se recupera con «Volver a poner» en el Finder.</p>
+      </article>
+
+      <article class="muro__chica carta">
+        <span class="muro__ic"><svg aria-hidden="true"><use href="#i-candado"/></svg></span>
+        <h4>Un permiso, una sola vez</h4>
+        <p>Acceso total al disco, pedido una vez y recordado. Mientras no lo tenga,
+          Purge no toca nada protegido, ni para medirlo.</p>
+      </article>
+
+      <article class="muro__chica carta">
+        <span class="muro__ic"><svg aria-hidden="true"><use href="#i-rayo"/></svg></span>
+        <h4>Rápido porque mide bien</h4>
+        <p>Un medidor propio en C recorre el árbol con <code>getattrlistbulk</code> en doce hilos y
+          devuelve todas las subcarpetas de una vez. Lo medido se guarda seis horas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+      <section class="seccion descarga" id="descarga">
+  <div class="contenido">
+    <div class="bajada-caja">
+      <!-- La misma animación que se ve en la app mientras analiza (ui/js/mark.js). -->
+      <div class="escenario" data-entra aria-hidden="true">
+        <div class="escenario__marca" data-marca="scan"><img src="./logo.png?v=3.1.1" width="640" height="640" alt="" /></div>
+      </div>
+
+      <h2 class="titulo" data-titulo>
+        <span class="linea"><span>El almacenamiento de tu Mac,</span></span>
+        <span class="linea"><span><em>explicado con precisión.</em></span></span>
+      </h2>
+      <p class="bajada descarga__intro" data-entra>
+        Un diagnóstico local de carpetas, aplicaciones y archivos. Cada recomendación
+        explica su impacto antes de que decidas qué retirar.
+      </p>
+
+      <div class="caja carta" data-entra style="--atraso:.1s">
+        <div class="caja__fila">
+          <a class="boton boton--claro caja__cta" href="./descargas/Purge.dmg" data-dmg download>
+            <svg aria-hidden="true"><use href="#i-abajo"/></svg>
+            <span>Descargar Purge <b class="num" data-version>2.0</b></span>
+          </a>
+          <dl class="caja__datos num">
+            <div><dt>Tamaño</dt><dd data-peso>1,4 MB</dd></div>
+            <div><dt>Arquitectura</dt><dd>Universal</dd></div>
+            <div><dt>Sistema</dt><dd>macOS 12+</dd></div>
+            <div><dt>Precio</dt><dd>Gratis</dd></div>
+          </dl>
+        </div>
+        <p class="caja__alt">
+          ¿Prefieres un zip? <a href="./descargas/Purge.zip" data-zip download>Purge.zip</a> ·
+          SHA-256 <code class="num" data-sha>—</code>
+        </p>
+      </div>
+
+      <!-- Instalar: tres pasos con su dibujo, y el aviso de macOS explicado antes de que salga. -->
+      <div class="instalar" data-entra style="--atraso:.16s">
+        <h3 class="instalar__t">Instalarla toma un minuto</h3>
+        <ol class="instalar__pasos">
+          <li class="ipaso carta">
+            <div class="ipaso__dibujo" aria-hidden="true">
+              <span class="dmg"><img src="./logo.png?v=3.1.1" width="72" height="72" alt=""><small>Purge.dmg</small></span>
+            </div>
+            <span class="ipaso__n num">1</span>
+            <h4>Abre el archivo descargado</h4>
+            <p>Haz doble clic en <b>Purge.dmg</b>, en tu carpeta Descargas.</p>
+          </li>
+          <li class="ipaso carta">
+            <div class="ipaso__dibujo" aria-hidden="true">
+              <img class="arrastre__app" src="./logo.png?v=3.1.1" width="64" height="64" alt="">
+              <svg class="arrastre__flecha" width="40" height="20"><use href="#i-flecha"/></svg>
+              <span class="carpeta-apps"><svg viewBox="0 0 64 52"><path d="M4 10a6 6 0 0 1 6-6h14l6 6h24a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z"/><path class="a" d="M25 38 32 18l7 20M27.5 31h9"/></svg><small>Aplicaciones</small></span>
+            </div>
+            <span class="ipaso__n num">2</span>
+            <h4>Arrástrala a Aplicaciones</h4>
+            <p>Suelta el icono de Purge sobre la carpeta <b>Aplicaciones</b>.</p>
+          </li>
+          <li class="ipaso carta">
+            <div class="ipaso__dibujo" aria-hidden="true">
+              <span class="menu"><span>Abrir</span><span>Mostrar contenido</span><span>Obtener información</span></span>
+            </div>
+            <span class="ipaso__n num">3</span>
+            <h4>La primera vez: clic derecho → Abrir</h4>
+            <p>En Aplicaciones, Control + clic sobre Purge, <b>Abrir</b>, y otra vez <b>Abrir</b> en el aviso. Solo esa vez.</p>
+          </li>
+        </ol>
+        <p class="instalar__nota">
+          <b>¿Por qué sale un aviso?</b> Purge aún no está notarizada por Apple, así que macOS pide que confirmes que la quieres abrir.
+          Si no te ofrece «Abrir»: Ajustes del Sistema → Privacidad y seguridad → <b>Abrir igualmente</b>.
+          Todo el análisis ocurre en tu Mac; con el SHA-256 de arriba puedes comprobar que el archivo es el original.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+    </main>
+    <footer class="pie">
+  <div class="pie__rejilla contenido">
+    <div class="pie__marca">
+      <span class="marca">
+        <span class="marca__logo" data-marca="still"><img src="./logo.png?v=3.1.1" width="46" height="46" alt=""></span>
+        <span class="marca__nombre">Purge</span>
+      </span>
+      <p>Analizador y limpiador de espacio para macOS.<br>Todo ocurre en tu Mac.</p>
+    </div>
+    <nav class="pie__col" aria-label="Producto">
+      <h4>Producto</h4>
+      <a href="#quehace">Qué hace</a>
+      <a href="#vistas">Cómo se usa</a>
+      <a href="#seguridad">Seguridad</a>
+      <a href="#descarga">Descargar</a>
+    </nav>
+    <nav class="pie__col" aria-label="Descarga">
+      <h4>Descarga</h4>
+      <a href="./descargas/Purge.dmg" data-dmg download>Purge.dmg</a>
+      <a href="./descargas/Purge.zip" data-zip download>Purge.zip</a>
+    </nav>
+    <div class="pie__col">
+      <h4>Versión</h4>
+      <p class="num"><span data-version>2.0</span> · <span data-peso>1,4 MB</span></p>
+      <p class="num" data-fecha>—</p>
+    </div>
+  </div>
+
+  <div class="pie__legal contenido">
+    <p>Purge no envía datos del Mac, no tiene cuenta ni telemetría. Solo comprueba actualizaciones.</p>
+    <p>No está notarizada por Apple. <a href="#descarga">Cómo abrirla la primera vez</a>.</p>
+  </div>
+
+  <!-- el nombre, gigante, hundiéndose en la niebla -->
+  <div class="pie__nombre" aria-hidden="true">
+    <span>Purge</span>
+    <div class="pie__niebla"></div>
+  </div>
+</footer>
+
+  </body>
+</html>

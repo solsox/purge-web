@@ -1,0 +1,27 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Purge</title>
+        <item>
+            <title>3.1.1</title>
+            <pubDate>Wed, 09 Dec 2026 21:57:05 -0500</pubDate>
+            <link>https://solsox.github.io/purge-web/</link>
+            <sparkle:version>3.1.1</sparkle:version>
+            <sparkle:shortVersionString>3.1.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://solsox.github.io/purge-web/updates/Purge-3.1.1.zip" length="5842842" type="application/octet-stream" sparkle:edSignature="1bq2BW0r/xUs+K+zSo152G1ZdqEgdMJ3MxMXMpV28mHF2yLjQTtvP6sJksaPkLFXOyCCd/Daytu2+HNVlZi4BQ=="/>
+            <sparkle:deltas>
+                <enclosure url="https://solsox.github.io/purge-web/updates/Purge3.1.1-3.1.0.delta" sparkle:deltaFrom="3.1.0" length="1923354" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976240" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="mgNm6hJ/eQyYjyytGkGATNSONyZtqaZXNKxV4NhpEcDk9x+eQQGPVoQOVKeV5HmcBaoCcPCTzYLYZU09mZBiDA=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
+            <title>3.1.0</title>
+            <pubDate>Wed, 09 Dec 2026 21:38:53 -0500</pubDate>
+            <link>https://solsox.github.io/purge-web/</link>
+            <sparkle:version>3.1.0</sparkle:version>
+            <sparkle:shortVersionString>3.1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://solsox.github.io/purge-web/updates/Purge-3.1.0.zip" length="4792661" type="application/octet-stream" sparkle:edSignature="+AXQYUU14M2zP4DU+Ons3PyB25u7xxCcOQqR8vq4LWlgk6bOuIc64lmyhrjgaB6nNRMOjPm5Xu34rL+dUGfmAA=="/>
+        </item>
+    </channel>
+</rss>
